@@ -11,10 +11,10 @@ public:
         int idx = 0;
         for(int i = 0;i<n;i++){
             left += nums[i];
-            long long k = left/(i+1);
-            long long right = 0;
-            if(i != n-1) right = (sum - left)/(n-i-1);
-            long long diff = abs(k-right);
+            long long lavg = left/(i+1);
+            long long ravg = 0;
+            if(i != n-1) ravg = (sum - left)/(n-i-1);
+            long long diff = abs(lavg-ravg);
             if(diff<mindiff){
                 mindiff = diff;
                 idx = i;
