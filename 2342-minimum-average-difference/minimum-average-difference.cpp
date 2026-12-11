@@ -13,9 +13,7 @@ public:
             left += nums[i];
             long long k = left/(i+1);
             long long right = 0;
-            if(i != n-1){
-                right = (sum - left)/(n-i-1);
-            }
+            if(i != n-1) right = (sum - left)/(n-i-1);
             long long diff = abs(k-right);
             if(diff<mindiff){
                 mindiff = diff;
