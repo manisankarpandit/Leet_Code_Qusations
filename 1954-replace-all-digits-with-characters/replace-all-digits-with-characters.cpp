@@ -2,16 +2,12 @@ class Solution {
 public:
     string replaceDigits(string s) {
         int n = s.size();
-        string t = "";
-        for(int i = 0;i<n;i++){
-            if(i%2==0) t+=s[i];
-            else{
-                int a = s[i-1];
-                int x = s[i]-'0';
-                char ch = a+x;
-                t+=ch;
-            }
+        for(int i = 1;i<n;i+=2){ 
+            int a = s[i-1];
+            int x = s[i]-'0';
+            char ch = a+x;
+            s[i]=ch;
         }
-        return t;
+        return s;
     }
 };
