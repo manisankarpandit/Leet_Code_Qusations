@@ -1,0 +1,16 @@
+class Solution {
+public:
+    int minDeletion(string s, int k) {
+        int n = s.size();
+        vector<int>count(26,0);
+        for(char ch :s) count[ch-'a']++;
+        vector<int>freq;
+        for(int x:count){
+            if(x>0) freq.push_back(x);
+        }
+        sort(freq.begin(),freq.end());
+        int ans = 0;
+        for(int i = 0;i<(int)freq.size()-k;i++) ans+=freq[i];
+        return ans;
+    }
+};
